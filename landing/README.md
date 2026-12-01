@@ -11,8 +11,8 @@ The content and structure follow the "Book a call with Jan" design mockup. The s
 3. Why students choose Tio: the study guide image beside the #1 · 15 years card, then 9 selling-point cards (proof strip and pillars merged)
 4. What 30 minutes with Jan gets you (3 cards)
 5. Screening form: 7 one-tap questions, contact details, then a thank-you state
-7. Frequently asked questions
-8. Final CTA, then a footer with social icons (Instagram, Facebook, YouTube, TikTok, email)
+6. Frequently asked questions
+7. Final CTA, then a footer with social icons (Instagram, Facebook, YouTube, TikTok, email)
 
 Images are in `img/`.
 
