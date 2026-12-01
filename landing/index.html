@@ -39,7 +39,7 @@ window.loadTikTokPixel = function () {
   }(window, document, 'ttq');
 };
 </script>
-<title>Book a call with Jan</title>
+<title>Tio Student Advisor | Jan Van Breen</title>
 <meta name="description" content="A free 30-minute call with Jan van Breen, lecturer and International Student Advisor at Tio Business School. Get an honest fit check before you choose a university.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,6 +58,7 @@ window.loadTikTokPixel = function () {
   --blue-deep: #042b7f;
   --green: #7de665;       /* primary action */
   --sky: #bfe4fa;
+  --orange: #ef8e5a;     /* Tio open-day button orange */
   --green-pale: #ecf7ea;  /* success / fair panel */
   --ice: #f4f5fc;         /* alternating section background */
   --ice-2: #dae0f3;       /* ice borders, secondary buttons */
@@ -102,6 +103,7 @@ section { padding: clamp(56px, 8vw, 96px) 0; }
 .btn-blue { background: var(--blue); color: var(--white); }
 .btn-ice { background: var(--ice-2); color: var(--ink); }
 .btn-outline { background: var(--white); color: var(--blue); border-color: var(--blue); }
+.btn-orange { background: var(--orange); color: var(--white); border-radius: 999px; padding-left: 32px; padding-right: 32px; }
 .btn-lg { padding: 17px 28px; font-size: 1.05rem; }
 .arrow::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 2.5px 2.5px 0 0; transform: rotate(45deg); }
 
@@ -146,8 +148,6 @@ section { padding: clamp(56px, 8vw, 96px) 0; }
 .jan-name { display: grid; gap: 2px; }
 .jan-name strong { font: 800 1.3rem/1.2 var(--font-display); color: var(--ink); }
 .jan-name span { font-size: .95rem; color: var(--muted); }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { background: var(--ice); color: var(--blue); font-size: .82rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; }
 
 /* Social links */
 .socials { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -317,8 +317,8 @@ window.loadBrevoTracker = function () {
 <body>
 
 <div class="cookie" id="cookie" role="region" aria-labelledby="cookie-title" hidden>
-  <h2 id="cookie-title">Can we use analytics and advertising cookies?</h2>
-  <p>We use Google Analytics, the TikTok pixel and Brevo tracking to see which ads and links bring visitors to this page, so we can improve it. Nothing is set until you choose. You can change your mind any time with "Cookie settings" at the bottom of the page. See the <a href="https://www.tio.nl/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
+  <h2 id="cookie-title">Cookie Settings</h2>
+  <p>We use cookies to improve discoverability. You can change your mind any time with "Cookie settings" at the bottom of the page. See the <a href="https://www.tio.nl/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
   <div class="cookie-actions">
     <button type="button" class="btn btn-green" id="cookieAccept">Accept</button>
     <button type="button" class="btn btn-outline" id="cookieDecline">Decline</button>
@@ -339,7 +339,7 @@ window.loadBrevoTracker = function () {
     <div class="wrap">
             <a class="btn btn-blue" href="https://b56ae0e4.sibforms.com/serve/MUIFAJ8hLH4PthO-447USL4n0qaVWA3ENGd4cTB3XuGBcmAFY6ltJb1hP7LsxjbOqhdIA6_6nMWbYPZKwxvzaLDDayOlmDOnEJ_aIOFllO9G89ksHFPKxUMM-fUE82axn2gkZt4ozrjrLLwmQhHj4RVReK0UMQrcQjt0fRtVeB4Zwt3L68nyOVtkevaze2qpgBeuGnzvOlMVqmUHuQ==" data-guide="housing" target="_blank" rel="noopener">Housing Guide <svg class="dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></a>
       <a class="btn btn-blue" href="https://b56ae0e4.sibforms.com/serve/MUIFALDa5XXRRbKIV1rW1Iv0hbkPKXFT6_mQsQj4nTY5HZXxRg_gnQIyh8C9lNOGf6RkL9zsahMn2UrgUtedEIOwOIBnaKGNUtlCYl6EJV0Oqx7gcHoNMrYAX4UEhbottk0kDVG9u5M-RyzGdF6GYUCM9-OMKv9XXVaR1BaLfu2rdQ0Kykz34XFwrTh-lrSJZhq7g24rXi1DM6Af5w==" data-guide="international" target="_blank" rel="noopener">International Study Guide <svg class="dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></a>
-      <a class="btn btn-green" href="https://b56ae0e4.sibforms.com/serve/MUIFANL85YeYhBJoS-caeHaLxuAYNvRegpRRitARuLl9DAktLyhbTqJnMgrJ4rIIvxLx90UDuExZIboYbYvXwEKM40Bw3j9VCSh-3J_zhBv7jEJp3o-Uk1ig5QyTADPTR12kxRnJWSRTCNKMjy3qYf3_dBc4z7wosJfU_Hd0tLERdZOPRYYeCkV0KQE1MN1l_YgJ140H1CPRt7ZIZw==" data-guide="associate" target="_blank" rel="noopener">Associate Degree Guide <svg class="dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></a>
+      <a class="btn btn-blue" href="https://b56ae0e4.sibforms.com/serve/MUIFANL85YeYhBJoS-caeHaLxuAYNvRegpRRitARuLl9DAktLyhbTqJnMgrJ4rIIvxLx90UDuExZIboYbYvXwEKM40Bw3j9VCSh-3J_zhBv7jEJp3o-Uk1ig5QyTADPTR12kxRnJWSRTCNKMjy3qYf3_dBc4z7wosJfU_Hd0tLERdZOPRYYeCkV0KQE1MN1l_YgJ140H1CPRt7ZIZw==" data-guide="associate" target="_blank" rel="noopener">Associate Degree Guide <svg class="dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></a>
     </div>
   </nav>
 </header>
@@ -353,7 +353,7 @@ window.loadBrevoTracker = function () {
       <h1 id="hero-title">Big decisions deserve better guidance.</h1>
       <p class="lede">Don't leave your future to a Google search or a ChatGPT recommendation. Get real advice from Jan van Breen, a lecturer and International Student Advisor at Tio Business School and make the decision with confidence.</p>
       <div class="webinar">
-        <button type="button" class="btn btn-green btn-lg chev-down" id="webinarBtn" aria-expanded="false" aria-controls="webinarPanel">Join our live webinar</button>
+        <button type="button" class="btn btn-orange btn-lg chev-down" id="webinarBtn" aria-expanded="false" aria-controls="webinarPanel">Join our live webinar</button>
         <div class="webinar-panel" id="webinarPanel" hidden>
           <p class="webinar-head">Choose a date (times in CET)</p>
           <ul class="webinar-list">
@@ -411,11 +411,6 @@ window.loadBrevoTracker = function () {
         <strong>Jan van Breen</strong>
         <span>International Executive Management Consultant</span>
       </div>
-      <div class="chips">
-        <span class="chip">Teaches at Tio</span>
-        <span class="chip">Runs his own consultancy</span>
-        <span class="chip">Based in Amsterdam</span>
-      </div>
     </aside>
   </div>
 </section>
@@ -427,8 +422,8 @@ window.loadBrevoTracker = function () {
       <h2 id="points-title">Why students choose Tio</h2>
     </div>
     <div class="points">
-      <div class="card photo"><img src="img/tio-international-study-guide.jpg" alt="Tio Business School International Study Guide 26/27: the leading private business school in the Netherlands, with QS Employability and Outstanding Higher Education Guide badges" width="1200" height="675"></div>
-      <div class="card feature"><span class="stat-word">#1 · 15 years</span><h3>Ranked #1 in a row</h3><p>Ranked #1 in the Higher Education Guide (Keuzegids hbo) for 15 years running (HEG 2026).</p></div>
+      <div class="card photo"><img src="img/tio-leading-private-business-school.jpg" alt="Tio Business School: the leading private business school in the Netherlands, with QS Employability five-star and Outstanding Higher Education Guide badges" width="1200" height="675"></div>
+      <div class="card feature"><span class="stat-word">#1 · 15 years</span><h3>in the Higher Education Guide · HEG 2026 · Keuzegids hbo</h3></div>
       <div class="card"><span class="stat-word">98%</span><h3>Straight into work</h3><p>of Tio alumni found work immediately after studying (HBO Monitor).</p></div>
       <div class="card"><span class="stat-word">3 years</span><h3>Bachelor's on the fast track</h3><p>180 EC in 3 years. Finish sooner, start sooner. September and January intakes.</p></div>
       <div class="card"><span class="stat-word">~10 students</span><h3>Classes of ten, on average</h3><p>You're noticed: every student has a dedicated study coach focused on personal development.</p></div>

@@ -8,7 +8,7 @@ The content and structure follow the "Book a call with Jan" design mockup. The s
 
 1. Blue header with the locations (Amsterdam · Utrecht · Rotterdam · Eindhoven), plus an ice row of guide downloads (Housing Guide · International Study Guide · Associate Degree Guide)
 2. Hero: "Big decisions deserve better guidance", Jan's YouTube Short in a 4:5 frame (thumbnail with a play button; the player loads only when clicked, in YouTube's privacy-enhanced mode, and the click is tracked as `video_play`), and a **Join our live webinar** button that opens the webinar dates (7, 8 and 14 December, 19:00–20:00 CET), each with its Luma "Register for Event" button. Dates hide themselves once they have ended; when none are left, the dropdown points to booking a call instead. To add a date, copy one `<li data-ends="...">` row and change the date, the end time and the Luma event ID.
-3. Why students choose Tio: the study guide image beside the #1 · 15 years card, then 9 selling-point cards (proof strip and pillars merged)
+3. Why students choose Tio: the "leading private business school" image beside the #1 · 15 years card, then 9 selling-point cards (proof strip and pillars merged)
 4. What 30 minutes with Jan gets you (3 cards)
 5. Screening form: 7 one-tap questions, contact details, then a thank-you state
 6. Frequently asked questions
