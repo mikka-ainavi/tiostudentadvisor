@@ -141,7 +141,8 @@ section { padding: clamp(56px, 8vw, 96px) 0; }
 .play-icon::after { content: ""; position: absolute; left: 31px; top: 24px; border-style: solid; border-width: 14px 0 14px 22px; border-color: transparent transparent transparent var(--white); }
 .video-play:hover .play-icon { transform: scale(1.08); background: var(--blue); }
 .video-label { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 8px 12px; border-radius: 10px; background: rgba(255,255,255,.92); color: var(--blue); font: 700 .9rem/1.3 var(--font-body); text-align: center; }
-.jan-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.jan-video iframe { position: absolute; left: 0; top: 50%; width: 100%; height: auto; aspect-ratio: 9 / 16; transform: translateY(-50%); border: 0; }
+/* The player is 9:16 like the Short, so it fills the 4:5 frame with no black bars; the frame crops its top and bottom edges */
 .jan-name { display: grid; gap: 2px; }
 .jan-name strong { font: 800 1.3rem/1.2 var(--font-display); color: var(--ink); }
 .jan-name span { font-size: .95rem; color: var(--muted); }
