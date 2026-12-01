@@ -130,9 +130,12 @@ section { padding: clamp(56px, 8vw, 96px) 0; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
 .jan-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: grid; gap: 16px; box-shadow: 0 18px 48px rgba(6,54,162,.12); }
 /* Jan's video: thumbnail first, YouTube player loads on click */
-.jan-video { position: relative; aspect-ratio: 9 / 16; width: min(100%, 320px); margin: 0 auto; border-radius: 14px; overflow: hidden; background: var(--blue); }
+.jan-video { position: relative; aspect-ratio: 4 / 5; width: 100%; border-radius: 14px; overflow: hidden; background: var(--blue); }
 .video-play { position: absolute; inset: 0; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
 .video-play img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Fallback thumbnail is 4:3 with black side bars: zoom into the centre strip */
+.video-play img.letterboxed { position: absolute; left: 50%; top: 50%; width: 248%; height: auto; max-width: none; transform: translate(-50%, -50%); object-fit: initial; }
+.jan-video.playing { background: #000; }
 .video-play:focus-visible { outline: 3px solid var(--green); outline-offset: -3px; }
 .play-icon { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: rgba(6,54,162,.92); box-shadow: 0 8px 24px rgba(0,0,0,.35); transition: transform .15s, background .15s; }
 .play-icon::after { content: ""; position: absolute; left: 31px; top: 24px; border-style: solid; border-width: 14px 0 14px 22px; border-color: transparent transparent transparent var(--white); }
@@ -347,7 +350,7 @@ window.loadBrevoTracker = function () {
   <div class="wrap">
     <div class="hero-copy">
       <h1 id="hero-title">Big decisions deserve better guidance.</h1>
-      <p class="lede">Don't leave your future to a Google search or a ChatGPT recommendation. Get real advice from Jan van Breen, a lecturer and International Student Advisor at Tio Business School and make the decision with confidence. You get an honest fit check, including a straight answer if Tio or the Netherlands is not the right choice for you.</p>
+      <p class="lede">Don't leave your future to a Google search or a ChatGPT recommendation. Get real advice from Jan van Breen, a lecturer and International Student Advisor at Tio Business School and make the decision with confidence.</p>
       <div class="webinar">
         <button type="button" class="btn btn-green btn-lg chev-down" id="webinarBtn" aria-expanded="false" aria-controls="webinarPanel">Join our live webinar</button>
         <div class="webinar-panel" id="webinarPanel" hidden>
@@ -398,7 +401,7 @@ window.loadBrevoTracker = function () {
     <aside class="jan-card" aria-label="About Jan van Breen">
       <div class="jan-video" id="janVideo">
         <button type="button" class="video-play" id="videoPlay" aria-label="Play video from Jan van Breen (YouTube)">
-          <img src="https://i.ytimg.com/vi/CwST9IPvbUw/hqdefault.jpg" alt="" width="480" height="360">
+          <img id="videoThumb" src="https://i.ytimg.com/vi/CwST9IPvbUw/oardefault.jpg" alt="" width="1080" height="1920">
           <span class="play-icon" aria-hidden="true"></span>
           <span class="video-label" aria-hidden="true">Watch Jan's video</span>
         </button>
@@ -630,6 +633,20 @@ document.addEventListener('click', e => {
   else if (href === '#book') track('form_cta_click', { button_text: label });
 }, true);
 
+// Jan's video thumbnail: use YouTube's vertical cover; if it's missing, use the standard one zoomed to the centre
+(() => {
+  const img = document.getElementById('videoThumb');
+  const fallback = () => {
+    if (img.dataset.fallback) return;
+    img.dataset.fallback = '1';
+    img.classList.add('letterboxed');
+    img.src = 'https://i.ytimg.com/vi/CwST9IPvbUw/hqdefault.jpg';
+  };
+  img.addEventListener('error', fallback);
+  img.addEventListener('load', () => { if (!img.dataset.fallback && img.naturalWidth <= 120) fallback(); });
+  if (img.complete && img.naturalWidth && img.naturalWidth <= 120) fallback();
+})();
+
 // Jan's video: swap the thumbnail for the YouTube player (privacy-enhanced mode) on click
 document.getElementById('videoPlay').addEventListener('click', () => {
   const frame = document.createElement('iframe');
@@ -637,7 +654,9 @@ document.getElementById('videoPlay').addEventListener('click', () => {
   frame.title = 'Video from Jan van Breen';
   frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   frame.allowFullscreen = true;
-  document.getElementById('janVideo').replaceChildren(frame);
+  const box = document.getElementById('janVideo');
+  box.classList.add('playing');
+  box.replaceChildren(frame);
   frame.focus();
   track('video_play', { video_id: 'CwST9IPvbUw' });
 });
