@@ -7,11 +7,10 @@ A single-file landing page (`index.html`) for paid ads. Its one job is to get a 
 The content and structure follow the "Book a call with Jan" design mockup. The styling follows tio.nl, in a light edition: white and ice (`#F4F5FC`) backgrounds, Tio blue (`#0636A2`) for the header, headings and selected answers, and Tio green (`#7DE665`) only for the main action.
 
 1. Blue header with the locations (Amsterdam · Utrecht · Rotterdam · Eindhoven), plus an ice row of guide downloads (Housing Guide · International Study Guide · Associate Degree Guide)
-2. Hero: "Your future deserves more than a university search on Google", Jan's workshop photo, two CTAs (book, or meet Jan in Malta on 23 Nov)
+2. Hero: "Big decisions deserve better guidance", Jan's Malta fair poster, and a **Join our live webinar** button that opens the webinar dates (7, 8 and 14 December, 19:00–20:00 CET), each with its Luma "Register for Event" button. Dates hide themselves once they have ended; when none are left, the dropdown points to booking a call instead. To add a date, copy one `<li data-ends="...">` row and change the date, the end time and the Luma event ID.
 3. Why students choose Tio: the study guide image beside the #1 · 15 years card, then 9 selling-point cards (proof strip and pillars merged)
 4. What 30 minutes with Jan gets you (3 cards)
 5. Screening form: 7 one-tap questions, contact details, then a thank-you state
-6. Malta Uni Fair panel (remove after 23 Nov)
 7. Frequently asked questions
 8. Final CTA, then a footer with social icons (Instagram, Facebook, YouTube, TikTok, email)
 
@@ -70,7 +69,9 @@ The Google tag for property `G-K2PS7Q8KYR` is in the page `<head>`. GA4 records 
 | Event | When |
 |---|---|
 | `book_call_click` | any button that opens the Brevo meeting page |
-| `form_cta_click` | the hero button that jumps to the question form |
+| `webinar_menu_open` | the webinar dropdown is opened |
+| `webinar_register_click` | a Luma "Register for Event" button is clicked (`webinar_date` parameter; TikTok `ClickButton`) |
+| `form_cta_click` | a button that jumps to the question form |
 | `form_start` | first answer chosen in the form |
 | `generate_lead` | form submitted and saved (sends the role and meeting preference, no personal data) |
 | `guide_download` | housing, international or associate guide button (`guide` parameter) |

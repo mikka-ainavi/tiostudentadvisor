@@ -51,13 +51,12 @@ window.loadTikTokPixel = function () {
    for headings, the header and selected states; Tio green is for the
    main action only, so the eye always knows where to click.
    Layout idea (from the mockup): hero > proof > what you get > why Jan >
-   pillars > who books > screening form > Malta fair > FAQ > final CTA.
+   pillars > who books > webinar dates in hero > screening form > FAQ > final CTA.
 ------------------------------------------------------------------- */
 :root {
   --blue: #0636a2;        /* header, headings, selected options */
   --blue-deep: #042b7f;
   --green: #7de665;       /* primary action */
-  --red: #c8312a;        /* Malta accent, from the fair artwork */
   --sky: #bfe4fa;
   --green-pale: #ecf7ea;  /* success / fair panel */
   --ice: #f4f5fc;         /* alternating section background */
@@ -103,7 +102,6 @@ section { padding: clamp(56px, 8vw, 96px) 0; }
 .btn-blue { background: var(--blue); color: var(--white); }
 .btn-ice { background: var(--ice-2); color: var(--ink); }
 .btn-outline { background: var(--white); color: var(--blue); border-color: var(--blue); }
-.btn-red { background: var(--white); color: var(--red); border-color: var(--red); }
 .btn-lg { padding: 17px 28px; font-size: 1.05rem; }
 .arrow::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 2.5px 2.5px 0 0; transform: rotate(45deg); }
 
@@ -145,6 +143,22 @@ section { padding: clamp(56px, 8vw, 96px) 0; }
 .socials a:hover { background: var(--blue); color: var(--white); }
 .socials svg { width: 22px; height: 22px; }
 .footer-row { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+
+/* Webinar dropdown in the hero */
+.webinar { display: grid; gap: 12px; justify-items: start; }
+.chev-down::after { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); margin: -4px 0 0 4px; transition: transform .2s; }
+.chev-down[aria-expanded="true"]::after { transform: rotate(-135deg); margin-top: 4px; }
+.webinar-panel { width: min(100%, 540px); background: var(--white); border: 1px solid var(--ice-2); border-radius: 16px; box-shadow: 0 14px 36px rgba(6,54,162,.14); padding: 8px 8px 4px; }
+.webinar-head { font-size: .85rem; font-weight: 700; color: var(--muted); padding: 8px 12px 4px; }
+.webinar-list { list-style: none; margin: 0; padding: 0; }
+.webinar-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 12px; border-top: 1px solid var(--line); }
+.webinar-list li:first-child { border-top: 0; }
+.webinar-date { display: grid; gap: 2px; }
+.webinar-date strong { color: var(--ink); }
+.webinar-date span { font-size: .92rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.webinar-list a.luma-checkout--button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 18px; border-radius: 10px; background: var(--blue); color: var(--white); font: 700 .95rem/1.1 var(--font-body); text-decoration: none; border: 0; }
+.webinar-list a.luma-checkout--button:hover { filter: brightness(1.1); }
+.webinar-none { padding: 12px; font-size: .95rem; }
 
 /* Proof strip overlapping the hero edge */
 .proof { position: relative; z-index: 1; margin-top: -56px; }
@@ -218,17 +232,6 @@ button[aria-busy="true"] { opacity: .7; cursor: progress; }
 .thanks h3 { font-size: 1.45rem; }
 .thanks .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
 
-/* Malta fair */
-.fair { background: linear-gradient(135deg, #dcedfb 0%, #bfe4fa 55%, #9fd9f8 100%); border-radius: var(--radius); padding: clamp(26px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 48px); align-items: center; }
-.fair-copy { display: grid; gap: 12px; }
-.fair .malta { color: var(--red); }
-.fair .muted { color: #33425a; }
-.fair-date { display: inline-flex; gap: 10px; align-items: center; font-weight: 700; color: var(--blue); }
-.fair-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.fair-body { display: grid; gap: 24px; align-content: center; }
-.fair-offer { display: block; border-radius: 16px; overflow: hidden; box-shadow: 0 14px 36px rgba(14,12,105,.22); transition: transform .15s; }
-.fair-offer:hover { transform: translateY(-2px); }
-.fair-offer img { display: block; width: 100%; height: auto; }
 
 /* FAQ */
 .faq { display: grid; gap: 12px; max-width: 880px; }
@@ -258,7 +261,7 @@ footer .brand { color: var(--blue); }
 .mobile-cta .btn { width: 100%; }
 
 @media (max-width: 900px) {
-  .hero .wrap, .why, .fair { grid-template-columns: 1fr; }
+  .hero .wrap, .why { grid-template-columns: 1fr; }
   .grid3, .points { grid-template-columns: 1fr 1fr; }
   .points .photo { grid-column: 1 / -1; }
   .proof-card { grid-template-columns: 1fr 1fr; }
@@ -270,7 +273,6 @@ footer .brand { color: var(--blue); }
   .bar .btn { display: none; }
   .subnav .wrap { justify-content: flex-start; }
   .mobile-cta { display: block; }
-  .fair-offer { order: 2; }
   .cookie { left: 0; bottom: 0; width: 100%; border-radius: 20px 20px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); }
   .hero::before { display: none; }
   .brand-group { gap: 12px; }
@@ -336,12 +338,52 @@ window.loadBrevoTracker = function () {
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
     <div class="hero-copy">
-      <p class="eyebrow">Find the right university in the Netherlands. Make the decision with confidence.</p>
       <h1 id="hero-title">Big decisions deserve better guidance.</h1>
-      <p class="lede">Don't leave your future to a Google search or a ChatGPT recommendation. Get real advice from Jan van Breen, a lecturer and International Student Advisor at Tio Business School. You get an honest fit check, including a straight answer if Tio or the Netherlands is not the right choice for you.</p>
-      <div class="hero-cta">
-        <a class="btn btn-green btn-lg arrow" href="#book">Check your fit and book a call</a>
-        <a class="btn btn-red btn-lg" href="#malta">Meet Jan in Malta on 23 Nov</a>
+      <p class="lede">Don't leave your future to a Google search or a ChatGPT recommendation. Get real advice from Jan van Breen, a lecturer and International Student Advisor at Tio Business School and make the decision with confidence. You get an honest fit check, including a straight answer if Tio or the Netherlands is not the right choice for you.</p>
+      <div class="webinar">
+        <button type="button" class="btn btn-green btn-lg chev-down" id="webinarBtn" aria-expanded="false" aria-controls="webinarPanel">Join our live webinar</button>
+        <div class="webinar-panel" id="webinarPanel" hidden>
+          <p class="webinar-head">Choose a date (times in CET)</p>
+          <ul class="webinar-list">
+            <li data-ends="2026-12-07T20:00:00+01:00">
+              <span class="webinar-date"><strong>Monday 7 December</strong><span>19:00–20:00 CET</span></span>
+              <a
+                href="https://luma.com/event/evt-1rvJDUhmXo3M74N"
+                class="luma-checkout--button"
+                data-luma-action="checkout"
+                data-luma-event-id="evt-1rvJDUhmXo3M74N"
+                data-webinar="dec-7"
+              >
+                Register for Event
+              </a>
+            </li>
+            <li data-ends="2026-12-08T20:00:00+01:00">
+              <span class="webinar-date"><strong>Tuesday 8 December</strong><span>19:00–20:00 CET</span></span>
+              <a
+                href="https://luma.com/event/evt-gn01BMFsE3tTrrB"
+                class="luma-checkout--button"
+                data-luma-action="checkout"
+                data-luma-event-id="evt-gn01BMFsE3tTrrB"
+                data-webinar="dec-8"
+              >
+                Register for Event
+              </a>
+            </li>
+            <li data-ends="2026-12-14T20:00:00+01:00">
+              <span class="webinar-date"><strong>Monday 14 December</strong><span>19:00–20:00 CET</span></span>
+              <a
+                href="https://luma.com/event/evt-keOT25FiZiNG0tU"
+                class="luma-checkout--button"
+                data-luma-action="checkout"
+                data-luma-event-id="evt-keOT25FiZiNG0tU"
+                data-webinar="dec-14"
+              >
+                Register for Event
+              </a>
+            </li>
+          </ul>
+          <p class="webinar-none" hidden>There are no upcoming webinar dates right now. <a href="https://meet.brevo.com/jan-van-breen" target="_blank" rel="noopener">Book a free call with Jan</a> instead.</p>
+        </div>
       </div>
     </div>
 
@@ -463,29 +505,6 @@ window.loadBrevoTracker = function () {
   </div>
 </section>
 
-<!-- Malta fair -->
-<section id="malta" style="padding-top:0" aria-labelledby="malta-title">
-  <div class="wrap">
-    <div class="fair">
-      <a class="fair-offer" href="https://meet.brevo.com/jan-van-breen" target="_blank" rel="noopener" aria-label="Contact Jan to register and get the fair offer">
-        <img src="img/malta-fair-ardennes-offer.jpg" alt="Exclusive education fair offer: 3 days of adventure in the Belgian Ardennes. Get to know your fellow students, take on outdoor activities and be part of the Tio student community. Register during the fair and the 3-day Ardennes trip is on us. Contact Jan to register." width="1000" height="1250" loading="lazy">
-      </a>
-      <div class="fair-body">
-      <div class="fair-copy">
-        <p class="eyebrow">In Malta this month</p>
-        <h2 id="malta-title">Meet Jan in person at the <span class="malta">Malta</span> International Uni Fair.</h2>
-        <p class="fair-date">Monday 23 November 2026 · 9:00–16:00 · AX ODYCY Hotel, St Paul's Bay</p>
-        <p class="muted">Request a slot above so Jan can set aside enough time for you. Evening or Tuesday 24 November slots depending on demand.</p>
-      </div>
-      <div class="fair-actions">
-        <a class="btn btn-green btn-lg arrow" href="https://meet.brevo.com/jan-van-breen" target="_blank" rel="noopener">Reserve a slot with Jan</a>
-        <a class="btn btn-outline btn-lg" href="https://forms.gle/gNS1Kbu8PqT5YPvR9" target="_blank" rel="noopener">Register for the fair</a>
-      </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- FAQ -->
 <section class="ice" aria-labelledby="faq-title">
   <div class="wrap">
@@ -535,11 +554,11 @@ window.loadBrevoTracker = function () {
 
 <script>
 // Analytics helper: never lets tracking break the page
-const TT_EVENTS = { generate_lead: 'SubmitForm', book_call_click: 'ClickButton', guide_download: 'Download' };
+const TT_EVENTS = { generate_lead: 'SubmitForm', book_call_click: 'ClickButton', webinar_register_click: 'ClickButton', guide_download: 'Download' };
 function track(name, params) {
   params = params || {};
   try { if (window.gaLoaded) gtag('event', name, params); } catch {}
-  try { if (window.ttqLoaded && TT_EVENTS[name]) ttq.track(TT_EVENTS[name], { content_name: params.guide || params.button_text || 'Book a call with Jan' }); } catch {}
+  try { if (window.ttqLoaded && TT_EVENTS[name]) ttq.track(TT_EVENTS[name], { content_name: params.guide || params.webinar_date || params.button_text || 'Book a call with Jan' }); } catch {}
 }
 
 // Cookie consent: remember the choice for 6 months, load Google Analytics only after "Accept"
@@ -589,12 +608,33 @@ document.addEventListener('click', e => {
   const href = a.getAttribute('href');
   const label = (a.getAttribute('aria-label') || a.textContent).trim().replace(/\s+/g, ' ').slice(0, 60);
   if (href.includes('meet.brevo.com')) track('book_call_click', { button_text: label });
+  else if (a.dataset.webinar) track('webinar_register_click', { webinar_date: a.dataset.webinar });
   else if (a.dataset.guide) track('guide_download', { guide: a.dataset.guide, button_text: label });
   else if (/instagram|facebook|youtube|tiktok/.test(href)) track('social_click', { network: label });
   else if (href.startsWith('mailto:')) track('email_click', {});
   else if (href.includes('forms.gle')) track('fair_register_click', {});
   else if (href === '#book') track('form_cta_click', { button_text: label });
+}, true);
+
+// Webinar dropdown: open/close, hide dates that have ended
+const webinarBtn = document.getElementById('webinarBtn');
+const webinarPanel = document.getElementById('webinarPanel');
+function setWebinarOpen(open) {
+  webinarPanel.hidden = !open;
+  webinarBtn.setAttribute('aria-expanded', String(open));
+}
+webinarBtn.addEventListener('click', () => {
+  const open = webinarPanel.hidden;
+  setWebinarOpen(open);
+  if (open) track('webinar_menu_open');
 });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !webinarPanel.hidden) { setWebinarOpen(false); webinarBtn.focus(); } });
+document.addEventListener('click', e => { if (!webinarPanel.hidden && !e.target.closest('.webinar')) setWebinarOpen(false); });
+(() => {
+  const rows = [...webinarPanel.querySelectorAll('li[data-ends]')];
+  rows.forEach(li => { if (new Date(li.dataset.ends) < new Date()) li.remove(); });
+  if (!webinarPanel.querySelector('li')) webinarPanel.querySelector('.webinar-none').hidden = false;
+})();
 
 // Build the pill options for each question from data-options
 document.querySelectorAll('.opts').forEach(group => {
@@ -689,5 +729,6 @@ if ('IntersectionObserver' in window) {
     .observe(document.getElementById('book'));
 }
 </script>
+<script id="luma-checkout" src="https://embed.lu.ma/checkout-button.js"></script>
 </body>
 </html>
