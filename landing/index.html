@@ -169,8 +169,8 @@ footer .tio-logo { height: 40px; }
 .webinar-date { display: grid; gap: 2px; }
 .webinar-date strong { color: var(--ink); }
 .webinar-date span { font-size: .92rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.webinar-list a.luma-checkout--button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 18px; border-radius: 10px; background: var(--blue); color: var(--white); font: 700 .95rem/1.1 var(--font-body); text-decoration: none; border: 0; }
-.webinar-list a.luma-checkout--button:hover { filter: brightness(1.1); }
+.webinar-list a.webinar-register { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 18px; border-radius: 10px; background: var(--blue); color: var(--white); font: 700 .95rem/1.1 var(--font-body); text-decoration: none; border: 0; }
+.webinar-list a.webinar-register:hover { filter: brightness(1.1); }
 .webinar-none { padding: 12px; font-size: .95rem; }
 
 /* Proof strip overlapping the hero edge */
@@ -361,10 +361,10 @@ window.loadBrevoTracker = function () {
             <li data-ends="2026-12-07T20:00:00+01:00">
               <span class="webinar-date"><strong>Monday 7 December</strong><span>19:00–20:00 CET</span></span>
               <a
-                href="https://luma.com/event/evt-1rvJDUhmXo3M74N"
-                class="luma-checkout--button"
-                data-luma-action="checkout"
-                data-luma-event-id="evt-1rvJDUhmXo3M74N"
+                href="https://events.teams.microsoft.com/event/e6fa651f-48c4-438c-9503-417086f6f0a6@5aae3bf6-2452-449a-96be-fdadfdddaac8/registration"
+                class="webinar-register"
+                target="_blank"
+                rel="noopener"
                 data-webinar="dec-7"
               >
                 Register for Event
@@ -373,10 +373,10 @@ window.loadBrevoTracker = function () {
             <li data-ends="2026-12-08T20:00:00+01:00">
               <span class="webinar-date"><strong>Tuesday 8 December</strong><span>19:00–20:00 CET</span></span>
               <a
-                href="https://luma.com/event/evt-gn01BMFsE3tTrrB"
-                class="luma-checkout--button"
-                data-luma-action="checkout"
-                data-luma-event-id="evt-gn01BMFsE3tTrrB"
+                href="https://events.teams.microsoft.com/event/53643e0b-e70b-43ae-b795-ce664501c884@5aae3bf6-2452-449a-96be-fdadfdddaac8/registration"
+                class="webinar-register"
+                target="_blank"
+                rel="noopener"
                 data-webinar="dec-8"
               >
                 Register for Event
@@ -385,10 +385,10 @@ window.loadBrevoTracker = function () {
             <li data-ends="2026-12-14T20:00:00+01:00">
               <span class="webinar-date"><strong>Monday 14 December</strong><span>19:00–20:00 CET</span></span>
               <a
-                href="https://luma.com/event/evt-keOT25FiZiNG0tU"
-                class="luma-checkout--button"
-                data-luma-action="checkout"
-                data-luma-event-id="evt-keOT25FiZiNG0tU"
+                href="https://events.teams.microsoft.com/event/c11acace-b9d6-4252-8eac-fbf80a5c98cf@5aae3bf6-2452-449a-96be-fdadfdddaac8/registration"
+                class="webinar-register"
+                target="_blank"
+                rel="noopener"
                 data-webinar="dec-14"
               >
                 Register for Event
@@ -678,6 +678,21 @@ document.addEventListener('click', e => { if (!webinarPanel.hidden && !e.target.
   if (!webinarPanel.querySelector('li')) webinarPanel.querySelector('.webinar-none').hidden = false;
 })();
 
+// Webinar registration: open the Microsoft Teams form in a pop-up window over the page.
+// If the browser blocks pop-ups, the link's normal behaviour opens it in a new tab.
+webinarPanel.addEventListener('click', e => {
+  const a = e.target.closest('a.webinar-register');
+  if (!a) return;
+  const w = 520, h = 760;
+  const left = Math.max(0, (window.screenX || 0) + (window.outerWidth - w) / 2);
+  const top = Math.max(0, (window.screenY || 0) + (window.outerHeight - h) / 2);
+  const popup = window.open(a.href, 'tio-webinar-registration', `popup=yes,width=${w},height=${h},left=${Math.round(left)},top=${Math.round(top)}`);
+  if (popup) {
+    e.preventDefault();
+    try { popup.opener = null; popup.focus(); } catch {}
+  }
+});
+
 // Build the pill options for each question from data-options
 document.querySelectorAll('.opts').forEach(group => {
   const name = group.dataset.name;
@@ -771,6 +786,5 @@ if ('IntersectionObserver' in window) {
     .observe(document.getElementById('book'));
 }
 </script>
-<script id="luma-checkout" src="https://embed.lu.ma/checkout-button.js"></script>
 </body>
 </html>
