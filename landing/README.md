@@ -24,7 +24,7 @@ Images are in `img/`.
 4. **Reply time.** The form says Jan typically responds within 24 hours.
 5. **Lead capture.** Done: the form posts to `/api/lead` (see "Form → Brevo" below).
 6. **Tracking.** Fire your Meta and Google conversion events in the same submit handler.
-7. **Fee check.** The FAQ form lists €24,950 tuition and a €250 application fee. Approved Claims list €24,500 plus €95 enrolment. The page uses the approved figures. Confirm which is current.
+7. **Fee check.** The FAQ form lists €24,950 tuition and a €250 application fee. Approved Claims list €24,500 plus €250 enrolment. The page uses the approved figures. Confirm which is current.
 8. **Privacy.** Link the consent line to Tio's privacy policy.
 
 ## Deploy to Cloudflare
