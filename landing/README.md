@@ -76,6 +76,7 @@ The Google tag for property `G-K2PS7Q8KYR` is in the page `<head>`. GA4 records 
 | `generate_lead` | form submitted and saved (sends the role and meeting preference, no personal data) |
 | `guide_download` | housing, international or associate guide button (`guide` parameter) |
 | `social_click`, `email_click`, `fair_register_click` | footer icons and the fair registration button |
+| `whatsapp_click` | the "Questions?" WhatsApp community button in the header (TikTok `Contact`) |
 
 In GA4, mark `generate_lead` and `book_call_click` as **key events** (Admin → Events). Tag ad links with UTM parameters, for example `?utm_source=meta&utm_medium=paid_social&utm_campaign=malta_fair`. The form also saves the UTM values into Brevo with each lead.
 

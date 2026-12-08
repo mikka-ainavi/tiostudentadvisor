@@ -119,6 +119,11 @@ footer .tio-logo { height: 40px; }
 .locations { font: 500 .78rem/1.3 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: #c9d6f2; padding-left: 18px; border-left: 1px solid rgba(255,255,255,.3); }
 .subnav .dl { width: 18px; height: 18px; flex: none; }
 .bar .btn { border-radius: 14px; }
+.bar-actions { display: flex; align-items: center; gap: 10px; flex: none; }
+/* WhatsApp community button: white outline on the blue bar, WhatsApp-green icon */
+.btn-wa { background: transparent; color: var(--white); border-color: rgba(255,255,255,.75); gap: 8px; padding-left: 18px; padding-right: 20px; }
+.btn-wa:hover { background: rgba(255,255,255,.12); border-color: var(--white); }
+.wa-icon { width: 22px; height: 22px; flex: none; color: #25d366; }
 /* Ice quick-nav (tio.nl's Studiekeuzetest / Open Dagen / Inschrijven row) */
 .subnav { background: var(--ice); border-bottom: 1px solid var(--line); }
 .subnav .wrap { display: flex; justify-content: flex-end; gap: 10px; padding-top: 10px; padding-bottom: 10px; overflow-x: auto; }
@@ -283,7 +288,9 @@ footer .brand { color: var(--blue); }
   .grid3, .fields, .proof-card, .points { grid-template-columns: 1fr; }
   .points .photo { grid-column: auto; }
   .wrap { padding: 0 16px; }
-  .bar .btn { display: none; }
+  .bar .btn-green { display: none; }
+  .bar .btn-wa { width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; }
+  .wa-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .subnav .wrap { justify-content: flex-start; }
   .mobile-cta { display: block; }
   .cookie { left: 0; bottom: 0; width: 100%; border-radius: 20px 20px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); }
@@ -333,7 +340,10 @@ window.loadBrevoTracker = function () {
         <a class="brand" href="#top" aria-label="Tio Business School, back to top"><svg class="tio-logo" viewBox="34 25 122 81" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M34 35H50V49H62V63H50V89H60V103H51A17 17 0 0 1 34 86Z"/><rect x="71.6" y="49" width="16" height="54"/><circle cx="79.8" cy="34.2" r="9.3"/><path fill-rule="evenodd" d="M125.6 47.2a29 29 0 1 1 0 58a29 29 0 1 1 0-58ZM125.8 63.4a12.8 12.8 0 1 0 0 25.6a12.8 12.8 0 1 0 0-25.6Z"/></g></svg><span>Business<br>School</span></a>
         <span class="locations">Amsterdam · Utrecht · Rotterdam · Eindhoven</span>
       </div>
-      <a class="btn btn-green" href="https://meet.brevo.com/jan-van-breen" target="_blank" rel="noopener">Book a free call with Jan</a>
+      <div class="bar-actions">
+        <a class="btn btn-wa" href="https://chat.whatsapp.com/ETWyimgvdpIKG3C1qNW5u6" target="_blank" rel="noopener" aria-label="Questions? Join our WhatsApp community"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span class="wa-text">Questions?</span></a>
+        <a class="btn btn-green" href="https://meet.brevo.com/jan-van-breen" target="_blank" rel="noopener">Book a free call with Jan</a>
+      </div>
     </div>
   </div>
   <nav class="subnav" aria-label="Download a guide">
@@ -544,7 +554,7 @@ window.loadBrevoTracker = function () {
 
 <script>
 // Analytics helper: never lets tracking break the page
-const TT_EVENTS = { generate_lead: 'SubmitForm', book_call_click: 'ClickButton', webinar_register_click: 'ClickButton', guide_download: 'Download' };
+const TT_EVENTS = { generate_lead: 'SubmitForm', book_call_click: 'ClickButton', webinar_register_click: 'ClickButton', guide_download: 'Download', whatsapp_click: 'Contact' };
 function track(name, params) {
   params = params || {};
   try { if (window.gaLoaded) gtag('event', name, params); } catch {}
@@ -603,6 +613,7 @@ document.addEventListener('click', e => {
   else if (/instagram|facebook|youtube|tiktok/.test(href)) track('social_click', { network: label });
   else if (href.startsWith('mailto:')) track('email_click', {});
   else if (href.includes('forms.gle')) track('fair_register_click', {});
+  else if (href.includes('chat.whatsapp.com')) track('whatsapp_click', {});
   else if (href === '#book') track('form_cta_click', { button_text: label });
 }, true);
 
