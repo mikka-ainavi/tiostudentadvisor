@@ -321,6 +321,17 @@ window.loadBrevoTracker = function () {
   document.head.appendChild(s);
 };
 </script>
+<!-- Zernio tracking script, loaded only after the visitor accepts cookies (see consent banner) -->
+<script>
+window.loadZernio = function () {
+  if (window.zernioScript) return;
+  window.zernioScript = true;
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://edge.zernio-edge.com/z.js?s=zs_T9hA0hc0fq0JNkpY6NngkAiz';
+  document.head.appendChild(s);
+};
+</script>
 </head>
 <body>
 
@@ -584,6 +595,7 @@ function applyConsent(choice) {
     window.loadGoogleTag();
     window.loadTikTokPixel();
     window.loadBrevoTracker();
+    window.loadZernio();
   } else {
     window['ga-disable-G-K2PS7Q8KYR'] = true;
     window.gaLoaded = false;
@@ -591,8 +603,8 @@ function applyConsent(choice) {
     if (window.ttqLoaded) { try { ttq.revokeConsent(); ttq.disableCookie(); } catch {} }
     window.ttqLoaded = false;
     clearTrackingCookies();
-    // Brevo's tracker cannot be switched off once running, so reload without it
-    if (window.brevoScript) location.reload();
+    // Brevo's and Zernio's scripts cannot be switched off once running, so reload without them
+    if (window.brevoScript || window.zernioScript) location.reload();
   }
 }
 document.getElementById('cookieAccept').addEventListener('click', () => { saveConsent('granted'); applyConsent('granted'); });

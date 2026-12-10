@@ -82,7 +82,7 @@ In GA4, mark `generate_lead` and `book_call_click` as **key events** (Admin → 
 
 ### Cookie consent
 
-A banner asks before any tracking runs. **Accept** loads Google Analytics, the TikTok pixel (`DBOQIGJC77U1SRT9SBHG`) and the Brevo tracker. **Decline**, or ignoring the banner, loads none of them, so no scripts run and no cookies are set. The choice is remembered in the browser for 6 months, and the footer's **Cookie settings** link reopens it. Declining later also deletes the `_ga`, TikTok (`_ttp`) and Brevo (`sib_`) cookies, and reloads the page, because Brevo's tracker can't be switched off once it is running.
+A banner asks before any tracking runs. **Accept** loads Google Analytics, the TikTok pixel (`DBOQIGJC77U1SRT9SBHG`), the Brevo tracker and the Zernio script (`zs_T9hA0hc0fq0JNkpY6NngkAiz`). **Decline**, or ignoring the banner, loads none of them, so no scripts run and no cookies are set. The choice is remembered in the browser for 6 months, and the footer's **Cookie settings** link reopens it. Declining later also deletes the `_ga`, TikTok (`_ttp`) and Brevo (`sib_`) cookies, and reloads the page, because the Brevo and Zernio scripts can't be switched off once they are running (Zernio's cookie names aren't documented here, so they aren't cleared individually).
 
 TikTok events (sent only after Accept): `SubmitForm` when a request is saved, `ClickButton` for the booking buttons, `Download` for the guide buttons. In TikTok Ads Manager (Events), pick `SubmitForm` as the conversion to optimise for.
 
